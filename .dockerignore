@@ -1,0 +1,12 @@
+node_modules
+dist
+test-results
+playwright-report
+allure-results
+allure-report
+blob-report
+logs
+.env
+.env.local
+.git
+.DS_Store

@@ -1,0 +1,50 @@
+services:
+  # Run all tests
+  tests:
+    build: .
+    environment:
+      - CI=true
+      - ENV=staging
+      - BASE_URL=https://the-internet.herokuapp.com
+      - API_BASE_URL=https://jsonplaceholder.typicode.com
+      - WORKERS=2
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+
+  # Run smoke tests only
+  smoke:
+    build: .
+    command: npx playwright test --grep @smoke
+    environment:
+      - CI=true
+      - ENV=staging
+      - BASE_URL=https://the-internet.herokuapp.com
+      - API_BASE_URL=https://jsonplaceholder.typicode.com
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+
+  # Run API tests only
+  api:
+    build: .
+    command: npx playwright test --project=api
+    environment:
+      - CI=true
+      - ENV=staging
+      - API_BASE_URL=https://jsonplaceholder.typicode.com
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+
+  # Run GUI tests on Chromium only
+  gui:
+    build: .
+    command: npx playwright test --project=gui-chromium
+    environment:
+      - CI=true
+      - ENV=staging
+      - BASE_URL=https://the-internet.herokuapp.com
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results

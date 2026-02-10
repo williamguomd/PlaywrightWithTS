@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Performance Test Harness</title>
+  <style>
+    body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    video { max-width: 100%; max-height: 100%; }
+  </style>
+</head>
+<body>
+  <!--
+    Test harness for video performance measurements.
+    Source is set dynamically by the test via page.evaluate().
+    Attributes: muted (for autoplay policy), playsinline (mobile).
+  -->
+  <video id="test-video" muted playsinline preload="auto"></video>
+</body>
+</html>
